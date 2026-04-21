@@ -1,0 +1,39 @@
+<div class="booking-container">
+  <div class="booking-card animate__animated animate__fadeInUp">
+    <div class="booking-header">
+      <h2>Réservations</h2>
+      <p>Demandez une réservation. Nous reviendrons vers vous sous peu.</p>
+    </div>
+
+    <form (ngSubmit)="submitBooking()" #bookingForm="ngForm">
+      <div class="form-group mb-3">
+        <label class="form-label text-muted small fw-bold">ÉVÉNEMENT SÉLECTIONNÉ</label>
+        <select class="form-select custom-input" name="event" [(ngModel)]="bookingData.eventId" disabled>
+          <option [value]="eventDetails?.id">{{ eventDetails?.title }}</option>
+        </select>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-md-6">
+          <label class="form-label text-muted small fw-bold">DATE</label>
+          <input type="text" class="form-control custom-input" [value]="eventDetails?.startDate | date:'dd/MM/yyyy'" readonly>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label text-muted small fw-bold">HEURE</label>
+          <input type="text" class="form-control custom-input" [value]="eventDetails?.startDate | date:'HH:mm'" readonly>
+        </div>
+      </div>
+
+      <div class="row g-2 mb-4">
+        <div class="col-md-12">
+          <label class="form-label text-muted small fw-bold">NOMBRE DE PLACES</label>
+          <input type="number" name="tickets" [(ngModel)]="bookingData.quantity" class="form-control custom-input" min="1" max="10">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-booking w-100 py-3 fw-bold shadow-sm">
+        PROCÉDER À LA RÉSERVATION
+      </button>
+    </form>
+  </div>
+</div>

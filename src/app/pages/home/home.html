@@ -1,0 +1,66 @@
+<div class="hero-area" style="background: linear-gradient(135deg, #6f42c1, #563d7c); color: white; padding: 120px 0; min-height: 80vh;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-xl-6 col-lg-7 col-md-10">
+        <div class="hero-content text-left">
+          <h1 class="font-weight-bold" style="font-size: 50px; color: #ffffff;">Découvrez les meilleurs événements en Tunisie</h1>
+          <p class="lead mt-3 mb-5" style="color: #e9ecef;">
+            Trouvez des conférences, des ateliers, des concerts et des festivals qui vous inspirent. Réservez votre place en quelques clics.
+          </p>
+          <a [routerLink]="['/Event']" class="btn btn-lg btn-light" style="color: #6f42c1; padding: 15px 30px; font-weight: bold; border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <i class="fas fa-search"></i> Explorer les événements
+          </a>
+        </div>
+      </div>
+      <div class="col-xl-6 col-lg-5 d-none d-lg-block text-center">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=600" 
+             alt="Ambiance événement" 
+             class="img-fluid rounded-circle shadow-lg" 
+             style="max-height: 400px; width: 400px; object-fit: cover; border: 5px solid rgba(255,255,255,0.2);">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="categories-preview" style="padding: 80px 0; background-color: #ffffff;">
+  <div class="container">
+    <div class="row mb-5 text-center">
+      <div class="col">
+        <h2 class="font-weight-bold" style="color: #333;">Explorez nos Catégories d'Événements</h2>
+        <p class="text-muted">Des thématiques variées pour toutes les passions.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let cat of previewCategories">
+        <div class="card h-100 shadow-sm text-center p-3" style="border: none; border-radius: 10px; transition: transform 0.3s;" 
+             (mouseover)="hover = true" (mouseout)="hover = false" [style.transform]="hover ? 'translateY(-10px)' : 'none'">
+          <div class="card-body">
+            <i [className]="cat.icon + ' fa-3x mb-3'" style="color: #6f42c1;"></i>
+            <h5 class="card-title font-weight-bold">{{ cat.name }}</h5>
+            <p class="card-text text-muted small">{{ cat.description }}</p>
+            <a [routerLink]="['/Category']" class="btn btn-outline-primary mt-2" style="border-color: #6f42c1; color: #6f42c1;">Découvrir</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-area" style="background-color: #563d7c; color: white; padding: 50px 0; text-align: center;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h3 class="font-weight-bold">50+</h3>
+                <p>Événements publiés</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="font-weight-bold">1000+</h3>
+                <p>Membres inscrits</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="font-weight-bold">100%</h3>
+                <p>Service Tunisien</p>
+            </div>
+        </div>
+    </div>
+</div>

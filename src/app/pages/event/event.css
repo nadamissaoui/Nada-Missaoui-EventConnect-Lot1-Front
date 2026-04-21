@@ -1,0 +1,118 @@
+/* --- Styles généraux et Fond --- */
+.main-bg {
+  background-color: #f8f9fc; /* Gris très clair pour le fond */
+  min-height: 100vh;
+}
+
+/* Titre de section */
+.header-title {
+  letter-spacing: -1px;
+}
+
+/* Ligne de titre dégradée */
+.border-bottom-graded {
+  border-bottom: 2px solid;
+  border-image: linear-gradient(to right, #6c5ce7, rgba(108, 92, 231, 0)) 1;
+}
+
+/* --- Styles de la Carte --- */
+.event-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: white;
+  border-left: 0px solid transparent !important; /* On enlève la bordure dure par défaut */
+}
+
+/* Effet au survol : la carte grossit et une ombre douce apparaît */
+.event-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 1rem 3rem rgba(108, 92, 231, 0.15) !important;
+  border-left: 8px solid #6c5ce7 !important; /* Liseré de couleur au survol */
+}
+
+/* Typographie dans la carte */
+.event-title {
+  letter-spacing: -0.5px;
+}
+
+.date-tag {
+  color: #6c5ce7;
+  font-size: 0.85rem;
+  background-color: rgba(108, 92, 231, 0.1);
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.location-text {
+  font-weight: 500;
+}
+
+/* --- Boutons --- */
+/* Bouton "Réserver" dégradé */
+.btn-gradient {
+  background: linear-gradient(45deg, #6c5ce7, #4834d4);
+  color: white;
+  border: none;
+  transition: transform 0.2s;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #4834d4, #6c5ce7);
+  color: white;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* Bouton "Effacer filtre" */
+.btn-pill-outline {
+  border-radius: 50px;
+  border: 1px solid #dfe6e9;
+  color: #636e72;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-pill-outline:hover {
+  background-color: #f1f2f6;
+  color: #2d3436;
+  border-color: #b2bec3;
+}
+
+/* --- Badges de catégories (Tes styles gardés et intégrés) --- */
+.badge-musiqo {
+  background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+  color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.75rem; text-transform: uppercase;
+}
+
+.badge-sbhgaf {
+  background: linear-gradient(45deg, #00b894, #55efc4);
+  color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.75rem; text-transform: uppercase;
+}
+
+.badge-sport {
+  background: linear-gradient(45deg, #e17055, #fab1a0);
+  color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.75rem; text-transform: uppercase;
+}
+
+.badge-default {
+  background: #dfe6e9; color: #636e72; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; text-transform: uppercase;
+}
+
+/* --- Style État Vide (Empty State) --- */
+.empty-state {
+  background: white;
+  padding: 60px;
+}
+
+.icon-shape {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.bg-light-purple {
+  background-color: rgba(108, 92, 231, 0.1);
+}

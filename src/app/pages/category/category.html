@@ -1,0 +1,25 @@
+<div class="container" style="margin-top: 100px; margin-bottom: 50px;">
+  <h2 class="text-center mb-5">Nos Catégories d'Événements</h2>
+  
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let cat of categories">
+      <div class="card shadow-sm h-100 animate__animated animate__fadeInUp">
+        <div class="card-body text-center">
+          <i [className]="getIcon(cat.name) + ' fa-3x mb-3'" style="color: #3c94d6;"></i>
+          
+          <h5 class="card-title fw-bold">{{ cat.name }}</h5>
+          
+          <p class="card-text text-muted">Découvrez tous nos événements liés à la catégorie {{ cat.name }}.</p>
+          
+          <button class="btn btn-outline-primary" [routerLink]="['/Event']" [queryParams]="{ category: cat.name }">
+            Voir les événements
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="categories.length === 0" class="text-center mt-5">
+    <p class="text-muted">Aucune catégorie disponible pour le moment.</p>
+  </div>
+</div>

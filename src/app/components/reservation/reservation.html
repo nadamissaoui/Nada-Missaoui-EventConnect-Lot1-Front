@@ -1,0 +1,123 @@
+<div class="admin-wrapper">
+  <main class="admin-main">
+    <div class="main-header d-flex justify-content-between align-items-center mb-4">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher une réservation...">
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-add" (click)="openModal('add')">
+          <i class="fas fa-plus-circle"></i> Nouvelle Réservation
+        </button>
+      </div>
+    </div>
+
+    <div class="table-responsive custom-table-pro animate__animated animate__fadeIn">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>PARTICIPANT</th>
+            <th>ÉVÉNEMENT</th>
+            <th>DATE RÉSA</th>
+            <th>STATUT</th>
+            <th class="text-end">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let res of filteredReservations">
+            <td><span class="text-muted small">#{{res.id}}</span></td>
+            <td>
+              <div class="d-flex align-items-center">
+                <div class="avatar-circle me-2">{{res.participant?.name?.charAt(0) || 'U'}}</div>
+                <div>
+                  <div class="fw-bold text-dark">{{res.participant?.name}}</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">{{res.participant?.email}}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="text-primary fw-bold">{{res.event?.title}}</span>
+              <div class="small text-muted"><i class="fas fa-map-marker-alt text-danger me-1"></i>{{res.event?.location}}</div>
+            </td>
+            <td>{{res.reservationDate | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td>
+              <span class="badge" [ngClass]="{
+                  'bg-success-soft': res.status === 'CONFIRMED',
+                  'bg-warning-soft': res.status === 'PENDING' || !res.status,
+                  'bg-danger-soft': res.status === 'CANCELLED'
+              }">
+                {{res.status || 'PENDING'}}
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <button *ngIf="res.status !== 'CONFIRMED'" (click)="confirmRes(res.id)" class="btn btn-icon btn-confirm-pro me-2" title="Valider et envoyer Mail">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="btn btn-icon btn-edit-pro me-2" (click)="openModal('edit', res)" title="Modifier">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button (click)="deleteRes(res.id)" class="btn btn-icon btn-delete-pro" title="Supprimer">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="filteredReservations.length === 0" class="text-center py-5">
+        <i class="fas fa-ticket-alt fa-3x text-light mb-3"></i>
+        <p class="text-muted">Aucune réservation trouvée.</p>
+      </div>
+    </div>
+
+    <div class="custom-modal-backdrop" *ngIf="isModalOpen">
+      <div class="custom-modal animate__animated animate__zoomIn">
+        <div class="modal-header-pro">
+          <h5>{{isEditMode ? 'Modifier' : 'Ajouter'}} une Réservation</h5>
+          <button (click)="closeModal()" class="close-x">&times;</button>
+        </div>
+        
+        <div class="modal-body-pro row">
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Participant (User)</label>
+            <select [(ngModel)]="selectedReservation.participant.id" class="form-select pro-input">
+              <option [ngValue]="null" disabled>Choisir un participant</option>
+              <option *ngFor="let user of usersList" [value]="user.id">{{user.name}} ({{user.email}})</option>
+            </select>
+          </div>
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Événement</label>
+            <select [(ngModel)]="selectedReservation.event.id" class="form-select pro-input">
+              <option [ngValue]="null" disabled>Choisir un événement</option>
+              <option *ngFor="let event of eventsList" [value]="event.id">{{event.title}} - {{event.location}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Date de Réservation</label>
+            <input type="datetime-local" [(ngModel)]="selectedReservation.reservationDate" class="form-control pro-input">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Statut</label>
+            <select [(ngModel)]="selectedReservation.status" class="form-select pro-input">
+              <option value="PENDING">En attente (Pending)</option>
+              <option value="CONFIRMED">Confirmé (Confirmed)</option>
+              <option value="CANCELLED">Annulé (Cancelled)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer-pro">
+          <button class="btn btn-purple w-100 py-2" (click)="saveReservation()">
+            <i class="fas fa-save me-2"></i> {{isEditMode ? 'Mettre à jour' : 'Créer la réservation'}}
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,33 @@
+<div class="register-wrapper">
+  <div class="register-modal">
+    
+    <div class="modal-header">
+      <h2>S'inscrire</h2>
+      <button class="close-btn" (click)="onClose()">×</button>
+    </div>
+
+    <form (ngSubmit)="onRegister()">
+      <div class="modal-body">
+        
+        <div class="input-group">
+          <input type="text" [(ngModel)]="user.name" name="name" placeholder="Nom Complet" required>
+        </div>
+
+        <div class="input-group">
+          <input type="email" [(ngModel)]="user.email" name="email" placeholder="Adresse Email" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" [(ngModel)]="user.password" name="password" placeholder="Mot de passe" required>
+        </div>
+
+        <div class="check-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">J'accepte les <span>Termes et Conditions</span></label>
+        </div>
+
+        <button type="submit" class="signup-btn">S'inscrire</button>
+      </div>
+    </form>
+  </div>
+</div>

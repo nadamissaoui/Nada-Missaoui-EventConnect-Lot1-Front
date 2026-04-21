@@ -1,13 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html class="no-js" lang="fr">
 <head>
-  <meta charset="utf-8">
-  <title>EventconnectFrontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>EventConnect | Plateforme de Gestion d'Événements</title>
+    <base href="/">
+    <meta name="description" content="Projet PFE - EventConnect">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-  <app-root></app-root>
+    <div class="collapse navbar-collapse justify-content-center">
+  <ul class="navbar-nav">
+    <li class="nav-item mx-2"><a class="nav-link custom-link" routerLink="/">Home</a></li>
+    <li class="nav-item mx-2"><a class="nav-link custom-link" routerLink="/Event">Événements</a></li>
+    <li class="nav-item mx-2"><a class="nav-link custom-link" routerLink="/Category">Catégories</a></li>
+    <li class="nav-item mx-2"><a class="nav-link custom-link" routerLink="/Contact">Contact</a></li>
+    
+    <li class="nav-item mx-2" *ngIf="isAdmin()">
+      <a class="nav-link custom-link font-weight-bold text-danger" routerLink="/admin">Dashboard Admin</a>
+    </li>
+  </ul>
+</div>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="assets/img/logo/logo.png" alt="Chargement...">
+                </div>
+            </div>
+        </div>
+    </div>
+    <app-root></app-root>
 </body>
 </html>

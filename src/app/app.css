@@ -1,0 +1,46 @@
+/* Pour que le curseur change quand on passe sur le mot */
+#navigation li a {
+    cursor: pointer !important;
+    padding: 10px 20px;
+    display: block;
+    color: #333; /* Ou la couleur de ton choix */
+    text-decoration: none;
+}
+
+/* Effet au survol pour montrer que c'est cliquable */
+#navigation li a:hover {
+    color: #ff0000; /* Change la couleur au survol */
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+/* Force le curseur 'main' sur tes liens */
+#navigation li a {
+    cursor: pointer !important;
+    position: relative;
+    z-index: 10;
+}
+
+/* Style pour le bouton Reserver (pour qu'il ne soit pas juste du texte) */
+.header-btn {
+    background: #ff0000; /* Choisis ta couleur */
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+/* Couleurs des médailles de fidélité */
+.badge-BRONZE { color: #cd7f32; } /* Couleur Bronze */
+.badge-SILVER { color: #c0c0c0; } /* Couleur Argent */
+.badge-GOLD { 
+  color: #ffd700; 
+  filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.6));
+}
+
+.fidelity-widget {
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.fidelity-widget:hover {
+  transform: scale(1.05);
+}

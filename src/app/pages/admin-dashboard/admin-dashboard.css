@@ -1,0 +1,312 @@
+/* --- Mise en page Globale --- */
+.admin-wrapper {
+    display: flex;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- Barre Latérale --- */
+.admin-sidebar {
+    width: 260px;
+    background-color: #4b2c85; /* Violet foncé comme tes captures */
+    color: white;
+    padding: 20px 0;
+}
+
+.admin-logo {
+    padding: 0 25px 30px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.admin-nav {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-nav li {
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.7);
+}
+
+.admin-nav li:hover, .admin-nav li.active {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-left: 4px solid #fff;
+}
+
+/* --- Main Content --- */
+.admin-main {
+    flex: 1;
+    padding: 30px;
+}
+
+.search-bar {
+    background: white;
+    border-radius: 50px;
+    padding: 10px 25px;
+    width: 400px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    width: 100%;
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+/* --- Tables Professionnelles --- */
+.custom-table {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table thead th {
+    border: none;
+    color: #888;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.table tbody tr {
+    background-color: #fff;
+    transition: 0.2s;
+}
+
+.table tbody td {
+    border-top: 1px solid #f1f1f1;
+    border-bottom: 1px solid #f1f1f1;
+    padding: 18px 12px;
+    vertical-align: middle;
+}
+
+/* --- Boutons d'Action --- */
+.btn-edit { background-color: #ffc107; color: #fff; margin-right: 5px; }
+.btn-delete { background-color: #dc3545; color: #fff; }
+
+/* --- Stat Cards --- */
+.stat-card {
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 20px;
+}
+.card-purple { background: linear-gradient(45deg, #6f42c1, #a389d4); }
+.card-green { background: linear-gradient(45deg, #28a745, #5dd37a); }
+.card-blue { background: linear-gradient(45deg, #007bff, #66b0ff); }
+.card-orange { background: linear-gradient(45deg, #fd7e14, #ffb070); }
+
+/* --- Modals --- */
+.custom-modal-backdrop {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.custom-modal {
+    background: white; width: 500px; border-radius: 20px; padding: 0; overflow: hidden;
+}
+.modal-header-pro {
+    background: #4b2c85; color: white; padding: 20px; display: flex; justify-content: space-between;
+}
+.modal-body-pro { padding: 30px; }
+.pro-input { border-radius: 10px; padding: 12px; border: 1px solid #ddd; }
+/* Table Styles Pro */
+.custom-table-pro {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.custom-table-pro table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.custom-table-pro tr {
+  transition: all 0.3s;
+}
+
+.custom-table-pro tr:hover {
+  background-color: #f8f9ff !important;
+  transform: scale(1.01);
+}
+
+.custom-table-pro td {
+  padding: 15px;
+  vertical-align: middle;
+}
+
+/* Badges soft colors */
+.bg-danger-soft { background-color: #ffe5e5; color: #dc3545; border: 1px solid #ffcccc; }
+.bg-info-soft { background-color: #e5f3ff; color: #0dcaf0; border: 1px solid #cce5ff; }
+.bg-purple-soft { background-color: #f3e5ff; color: #6f42c1; border: 1px solid #e2ccff; }
+
+/* Boutons d'actions */
+.btn-edit-pro { background: #fff3cd; color: #856404; border-radius: 8px; }
+.btn-edit-pro:hover { background: #ffc107; color: #fff; }
+
+.btn-delete-pro { background: #f8d7da; color: #721c24; border-radius: 8px; }
+.btn-delete-pro:hover { background: #dc3545; color: #fff; }
+
+/* Inputs pro */
+.pro-input {
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  padding: 10px 15px;
+}
+
+.pro-input:focus {
+  border-color: #6f42c1;
+  box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.1);
+}
+/* Style pour l'avatar dans la table */
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  background-color: #6f42c1;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+/* Badge bleu doux pour les événements dans la table réservation */
+.bg-blue-soft {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  border: 1px solid #cfe2ff;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* Animation au survol de la ligne */
+.custom-table-pro tbody tr:hover .avatar-circle {
+  transform: scale(1.1);
+  transition: 0.3s;
+}
+/* Badges avec couleurs douces (Soft Badges) */
+.bg-success-soft { background-color: #e1f7ec; color: #0f814d; border: 1px solid #c3e6cb; }
+.bg-warning-soft { background-color: #fff4e5; color: #856404; border: 1px solid #ffeeba; }
+.bg-danger-soft { background-color: #fceaea; color: #dc3545; border: 1px solid #f5c6cb; }
+.bg-blue-soft { background-color: #eef2ff; color: #4e73df; border: 1px solid #d1d3e2; }
+
+/* Avatar Utilisateur */
+.avatar-circle-sm {
+  width: 35px; height: 35px;
+  background: linear-gradient(45deg, #6f42c1, #a180da);
+  color: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 0.8rem;
+}
+
+/* Badge de statistiques en haut */
+.stat-mini-badge {
+  background-color: #f8f9fc;
+  border: 1px solid #e3e6f0;
+  padding: 8px 15px;
+  border-radius: 10px;
+  color: #6f42c1;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* Animation sur les lignes du tableau */
+.hover-row:hover {
+  background-color: #fbfaff !important;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+/* Icone d'état vide */
+.empty-state-icon {
+  font-size: 3rem;
+  color: #eaecf4;
+}
+
+/* Harmonisation des textes */
+.text-purple { color: #6f42c1; }
+*.stat-card {
+  padding: 1.5rem;
+  border-radius: 15px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card-purple { background: linear-gradient(45deg, #6a11cb, #2575fc); }
+.card-green { background: linear-gradient(45deg, #11998e, #38ef7d); }
+.card-blue { background: linear-gradient(45deg, #2193b0, #6dd5ed); }
+.card-orange { background: linear-gradient(45deg, #f12711, #f5af19); }
+
+.stat-icon {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  font-size: 4rem;
+  opacity: 0.2;
+}
+
+.progress-bar {
+  transition: width 1s ease-in-out;
+}
+.bg-purple-soft {
+  background-color: rgba(106, 17, 203, 0.1);
+}
+
+.shadow-xs {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.rules-container {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.rules-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.rules-container::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+.card {
+    border-radius: 15px;
+    background: #ffffff;
+}
+
+#myChart {
+    width: 100% !important;
+    height: 100% !important;
+}

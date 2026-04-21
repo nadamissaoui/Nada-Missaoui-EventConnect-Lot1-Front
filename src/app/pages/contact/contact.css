@@ -1,0 +1,19 @@
+.contact-card {
+  border-radius: 20px;
+  border: none;
+  overflow: hidden;
+  background: white;
+}
+
+.social-btn {
+  transition: transform 0.2s;
+  border-radius: 15px !important;
+}
+
+.social-btn:hover {
+  transform: scale(1.05);
+}
+
+.gradient-sidebar {
+  background: linear-gradient(180deg, #6f42c1 0%, #432b6d 100%);
+}

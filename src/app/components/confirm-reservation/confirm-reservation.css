@@ -1,0 +1,51 @@
+.booking-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f4; /* Tu peux mettre une image de fond ici */
+  padding: 20px;
+}
+
+.booking-card {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.booking-header h2 {
+  color: #555;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.booking-header p {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.custom-input {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 5px;
+  color: #666;
+}
+
+.btn-booking {
+  background: linear-gradient(to bottom, #ff9d2e, #ff7e00);
+  border: none;
+  color: white;
+  border-radius: 5px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.btn-booking:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}

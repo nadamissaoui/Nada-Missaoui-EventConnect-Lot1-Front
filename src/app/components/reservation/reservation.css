@@ -1,0 +1,38 @@
+/* Couleurs douces pour les badges de statut */
+.bg-success-soft { background-color: #e1f7ec; color: #0f8b4d; border: 1px solid #c3e6cb; }
+.bg-warning-soft { background-color: #fff4e5; color: #856404; border: 1px solid #ffeeba; }
+.bg-danger-soft { background-color: #fceaea; color: #dc3545; border: 1px solid #f5c6cb; }
+.bg-purple-soft { background-color: #f3e5ff; color: #6f42c1; border: 1px solid #e2ccff; }
+
+/* Avatar du participant */
+.avatar-circle {
+  width: 35px;
+  height: 35px;
+  background-color: #6f42c1;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.text-purple { color: #6f42c1; }
+
+/* Table Hover Effects */
+.custom-table-pro tr { transition: transform 0.2s ease; cursor: default; }
+.custom-table-pro tr:hover { background-color: #f8f9fa !important; transform: scale(1.005); }
+
+/* Buttons Icon */
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: none;
+  transition: 0.3s;
+}

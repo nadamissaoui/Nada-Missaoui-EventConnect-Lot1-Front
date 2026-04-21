@@ -1,0 +1,44 @@
+<section class="login-area section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="login-form shadow p-5 bg-white rounded">
+                    <h2 class="text-center mb-4" style="color: #0b1c39; font-weight: 700;">Connexion</h2>
+                    
+                    <form (ngSubmit)="onLogin()">
+                        <div class="form-group mb-3">
+                            <label for="email">Adresse Email</label>
+                            <input type="email" 
+                                   id="email"
+                                   [(ngModel)]="loginData.email" 
+                                   name="email" 
+                                   class="form-control" 
+                                   placeholder="exemple@esprit.tn" 
+                                   required>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label for="password">Mot de passe</label>
+                            <input type="password" 
+                                   id="password"
+                                   [(ngModel)]="loginData.password" 
+                                   name="password" 
+                                   class="form-control" 
+                                   placeholder="******" 
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn header-btn w-100">
+                            Se connecter
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <span>Pas encore de compte ? </span>
+                            <a routerLink="/register" style="color: #eb566c;">S'inscrire ici</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

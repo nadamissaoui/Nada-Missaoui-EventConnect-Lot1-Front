@@ -1,0 +1,276 @@
+<div class="admin-wrapper">
+  <aside class="admin-sidebar">
+    <div class="admin-logo">EVENTCONNECT <small>Admin</small></div>
+    <ul class="admin-nav">
+      <li (click)="view = 'overview'; refreshData()" [class.active]="view === 'overview'"><i class="fas fa-chart-line"></i> Dashboard</li>
+      <li (click)="view = 'users'" [class.active]="view === 'users'"><i class="fas fa-users-cog"></i> Utilisateurs</li>
+      <li (click)="view = 'events'" [class.active]="view === 'events'"><i class="fas fa-calendar-alt"></i> Événements</li>
+      <li (click)="view = 'categories'" [class.active]="view === 'categories'"><i class="fas fa-tags"></i> Catégories</li>
+      <li (click)="view = 'reservations'" [class.active]="view === 'reservations'"><i class="fas fa-ticket-alt"></i> Réservations</li>
+    </ul>
+  </aside>
+
+  <main class="admin-main">
+    <div class="main-header d-flex justify-content-between align-items-center mb-4">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher...">
+      </div>
+      <div class="header-actions">
+        <button *ngIf="view === 'users'" class="btn btn-add" (click)="openUserModal('add')"><i class="fas fa-plus"></i> Nouveau User</button>
+        <button *ngIf="view === 'events'" class="btn btn-add" (click)="openEventModal('add')"><i class="fas fa-plus"></i> Créer Event</button>
+      </div>
+    </div>
+
+    <div [ngSwitch]="view" class="content-container">
+      
+      <div *ngSwitchCase="'overview'" class="animate__animated animate__fadeIn">
+        <div class="row mb-4">
+          <div class="col-md-3">
+            <div class="stat-card card-purple">
+              <div class="stat-icon"><i class="fas fa-users"></i></div>
+              <h6>Total Utilisateurs</h6>
+              <h3>{{usersList.length}}</h3>
+              <small>Membres inscrits</small>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card card-green">
+              <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+              <h6>Total Événements</h6>
+              <h3>{{eventsList.length}}</h3>
+              <small>{{upcomingEventsCount}} à venir</small>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card card-blue">
+              <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+              <h6>Réservations</h6>
+              <h3>{{reservationsList.length}}</h3>
+              <small>Billets générés</small>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card card-orange">
+              <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+              <h6>Remplissage</h6>
+              <h3>{{averageOccupancy}}%</h3>
+              <div class="progress mt-2" style="height: 5px;">
+                <div class="progress-bar bg-white" [style.width.%]="averageOccupancy"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card p-4 shadow-sm border-0">
+              <h6 class="mb-4 text-purple fw-bold"><i class="fas fa-chart-bar me-2"></i>Fréquence des réservations par mois</h6>
+              <div style="height: 200px; position: relative;">
+                <canvas id="myChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card p-4 shadow-sm border-0" style="background: linear-gradient(to right, #ffffff, #f8f9ff);">
+              <h6 class="mb-4 text-primary fw-bold"><i class="fas fa-trophy me-2"></i>Analyse Fidélité : Points vs Activité</h6>
+              <div style="height: 300px; position: relative;">
+                <canvas id="fidelityChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card p-4 shadow-sm border-0">
+              <h6 class="mb-4 text-purple fw-bold"><i class="fas fa-user-tag me-2"></i>Réservations par Utilisateur</h6>
+              <div style="height: 250px; position: relative;">
+                <canvas id="userChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0 h-100">
+              <h6 class="text-muted"><i class="fas fa-history text-info me-2"></i>Dernière réservation</h6>
+              <div *ngIf="reservationsList.length > 0" class="mt-2">
+                <div class="d-flex align-items-center">
+                  <div class="avatar-sm me-3 bg-light rounded-circle p-2 text-center" style="width:40px"><i class="fas fa-user text-muted"></i></div>
+                  <div>
+                    <strong>{{reservationsList[0].participant?.name || 'Inconnu'}}</strong>
+                    <div class="text-muted small">Pour : {{reservationsList[0].event?.title}}</div>
+                    <div class="text-purple small fw-bold">{{reservationsList[0].reservationDate | date:'short'}}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'users'" class="table-responsive custom-table-pro animate__animated animate__fadeIn">
+        <table class="table align-middle">
+          <thead><tr><th>UTILISATEUR</th><th>EMAIL</th><th>RÔLE</th><th>POINTS</th><th class="text-end">ACTIONS</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let u of filteredUsers">
+              <td><strong>{{u.name}}</strong></td>
+              <td>{{u.email}}</td>
+              <td><span class="badge" [ngClass]="u.role === 'ADMIN' ? 'bg-danger-soft text-danger' : 'bg-info-soft text-info'">{{u.role}}</span></td>
+              <td><span class="badge bg-light text-dark border">{{u.loyaltyPoints}} pts</span></td>
+              <td class="text-end">
+                <button class="btn btn-icon btn-edit-pro me-2" (click)="openUserModal('edit', u)"><i class="fas fa-pen"></i></button>
+                <button class="btn btn-icon btn-delete-pro" (click)="deleteUser(u.id)"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngSwitchCase="'events'" class="table-responsive custom-table-pro animate__animated animate__fadeIn">
+        <table class="table align-middle">
+          <thead><tr><th>TITRE</th><th>LIEU / DATES</th><th>CAPACITÉ</th><th>CATÉGORIE</th><th class="text-end">ACTIONS</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let e of filteredEvents">
+              <td><strong>{{e.title}}</strong></td>
+              <td>
+                <div class="small"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{e.location}}</div>
+                <div class="text-muted x-small">{{e.startDate | date:'dd/MM HH:mm'}}</div>
+              </td>
+              <td><span class="badge bg-light text-dark border">{{e.maxCapacity}} places</span></td>
+              <td><span class="badge bg-purple-soft text-purple">{{e.category?.name}}</span></td>
+              <td class="text-end">
+                <button class="btn btn-icon btn-edit-pro me-2" (click)="openEventModal('edit', e)"><i class="fas fa-pen"></i></button>
+                <button class="btn btn-icon btn-delete-pro" (click)="deleteEvent(e.id)"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+
+      <div *ngSwitchCase="'categories'" class="animate__animated animate__fadeIn">
+        <div class="card p-4 border-0 shadow-sm mb-4">
+          <h6>Gestion des Catégories</h6>
+          <div class="d-flex gap-2">
+            <input type="text" [(ngModel)]="newCategory.name" class="form-control pro-input" placeholder="Nouvelle catégorie...">
+            <button class="btn btn-purple px-4" (click)="saveCategory()">{{isCategoryEditMode ? 'Modifier' : 'Ajouter'}}</button>
+          </div>
+        </div>
+        <div class="table-responsive custom-table-pro">
+          <table class="table">
+            <tbody>
+              <tr *ngFor="let cat of categoriesList">
+                <td width="10%">#{{cat.id}}</td>
+                <td><strong>{{cat.name}}</strong></td>
+                <td class="text-end">
+                   <button class="btn btn-icon btn-edit-pro me-2" (click)="editCategory(cat)"><i class="fas fa-pen"></i></button>
+                  <button class="btn btn-icon btn-delete-pro" (click)="deleteCategory(cat.id)"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'reservations'" class="animate__animated animate__fadeIn">
+        <div class="table-responsive custom-table-pro">
+          <table class="table align-middle">
+            <thead>
+              <tr><th>PARTICIPANT</th><th>ÉVÉNEMENT</th><th>STATUT</th><th>DATE</th><th class="text-end">ACTIONS</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let res of reservationsList">
+                <td>
+                  <strong>{{res.participant?.name || 'Inconnu'}}</strong><br>
+                  <small class="text-muted">{{res.participant?.email}}</small>
+                </td>
+                <td><span class="text-primary fw-bold">{{res.event?.title}}</span></td>
+                <td>
+                  <span class="badge" [ngClass]="{'bg-success-soft text-success': res.status === 'CONFIRMED', 'bg-danger-soft text-danger': res.status === 'REJECTED', 'bg-warning-soft text-warning': !res.status || res.status === 'PENDING'}">
+                    {{res.status || 'EN ATTENTE'}}
+                  </span>
+                </td>
+                <td>{{res.reservationDate | date:'dd MMM yyyy'}}</td>
+                <td class="text-end">
+                  <button *ngIf="res.status !== 'CONFIRMED'" class="btn btn-icon btn-edit-pro me-2" (click)="confirmReservation(res.id)"><i class="fas fa-check"></i></button>
+                  <button *ngIf="res.status !== 'REJECTED'" class="btn btn-icon btn-warning-pro me-2" (click)="rejectReservation(res.id)" style="color: #f59e0b; background: #fef3c7; border: none; width: 35px; height: 35px; border-radius: 8px;"><i class="fas fa-times"></i></button>
+                  <button class="btn btn-icon btn-delete-pro" (click)="deleteReservation(res.id)"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+<div class="row mb-4">
+  <div class="col-md-12">
+    <div class="card p-4 shadow-sm border-0" style="background: linear-gradient(to right, #ffffff, #f8f9ff);">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h6 class="text-primary fw-bold m-0"><i class="fas fa-trophy me-2"></i>Analyse Fidélité : Points vs Activité</h6>
+        <button class="btn btn-sm btn-warning fw-bold shadow-sm" (click)="recompenserTopUser()" style="border-radius: 20px;">
+          <i class="fas fa-gift me-1"></i> Offrir une entrée gratuite au Top 1
+        </button>
+      </div>
+      <div style="height: 300px; position: relative;">
+        <canvas id="fidelityChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="custom-modal-backdrop" *ngIf="isModalOpen">
+    <div class="custom-modal animate__animated animate__zoomIn">
+      <div class="modal-header-pro">
+        <h5>{{isEditMode ? 'Modifier' : 'Ajouter'}} {{view === 'users' ? 'Utilisateur' : 'Événement'}}</h5>
+        <button (click)="closeModal()" class="close-x">&times;</button>
+      </div>
+      
+      
+      <div class="modal-body-pro">
+        <div *ngIf="view === 'events'" class="row">
+          <div class="col-md-12 mb-3"><label>Titre</label><input [(ngModel)]="selectedEvent.title" class="form-control pro-input"></div>
+          <div class="col-md-12 mb-3"><label>Description</label><textarea [(ngModel)]="selectedEvent.description" class="form-control pro-input" rows="2"></textarea></div>
+          <div class="col-md-6 mb-3"><label>Lieu</label><input [(ngModel)]="selectedEvent.location" class="form-control pro-input"></div>
+          <div class="col-md-6 mb-3"><label>Capacité</label><input type="number" [(ngModel)]="selectedEvent.maxCapacity" class="form-control pro-input"></div>
+          <div class="col-md-6 mb-3"><label>Début</label><input type="datetime-local" [(ngModel)]="selectedEvent.startDate" class="form-control pro-input"></div>
+          <div class="col-md-6 mb-3"><label>Fin</label><input type="datetime-local" [(ngModel)]="selectedEvent.endDate" class="form-control pro-input"></div>
+          <div class="col-md-12 mb-3">
+            <label>Catégorie</label>
+            <select [(ngModel)]="selectedEvent.category.id" class="form-select pro-input">
+              <option *ngFor="let c of categoriesList" [value]="c.id">{{c.name}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div *ngIf="view === 'users'" class="row">
+          <div class="col-md-12 mb-3"><label>Nom complet</label><input [(ngModel)]="selectedUser.name" class="form-control pro-input"></div>
+          <div class="col-md-12 mb-3"><label>Email</label><input [(ngModel)]="selectedUser.email" class="form-control pro-input" [disabled]="isEditMode"></div>
+          <div class="col-md-12 mb-3" *ngIf="!isEditMode"><label>Mot de passe</label><input type="password" [(ngModel)]="selectedUser.password" class="form-control pro-input"></div>
+          <div class="col-md-6 mb-3">
+            <label>Rôle</label>
+            <select [(ngModel)]="selectedUser.role" class="form-select pro-input">
+              <option value="PARTICIPANT">Participant</option>
+              <option value="ADMIN">Administrateur</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3"><label>Points Fidélité</label><input type="number" [(ngModel)]="selectedUser.loyaltyPoints" class="form-control pro-input"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer-pro">
+        <button class="btn btn-purple w-100" (click)="view === 'users' ? saveUser() : saveEvent()">
+          <i class="fas fa-save me-2"></i> Valider
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

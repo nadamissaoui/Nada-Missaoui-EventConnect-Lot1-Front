@@ -1,0 +1,63 @@
+<div class="main-bg py-5">
+  <div class="container">
+    
+    <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom-graded">
+      <h2 class="fw-bold text-dark header-title m-0">
+        {{ currentCategory ? 'Focus sur : ' + currentCategory : 'Explorer tous les événements' }}
+      </h2>
+      <a *ngIf="currentCategory" routerLink="/Event" class="btn btn-sm btn-pill-outline shadow-sm">
+        <i class="fas fa-filter-circle-xmark me-2"></i>Voir tout
+      </a>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-12 mb-4" *ngFor="let event of filteredEvents">
+        <div class="card event-card border-0 shadow-lg card-hover-effect rounded-4">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              
+              <div class="col">
+                <div class="d-flex align-items-center mb-2">
+                  <span class="date-tag fw-bold text-uppercase">
+                    <i class="far fa-calendar-check me-2"></i>
+                    {{ event.startDate | date:'dd MMM yyyy' }} à {{ event.startDate | date:'HH:mm' }}
+                  </span>
+                  
+                  <span *ngIf="event.category" [ngClass]="getCategoryClass(event.category)" class="ms-3 shadow-sm">
+                    <i class="fas fa-tag me-1 small"></i> 
+                    {{ event.category?.name || event.category }}
+                  </span>
+                </div>
+                
+                <h3 class="h4 mb-2 fw-bold text-dark event-title">{{ event.title }}</h3>
+                
+                <p class="text-muted small mb-0 location-text">
+                  <i class="fas fa-map-pin text-danger me-2"></i>{{ event.location }}
+                </p>
+              </div>
+              
+              <div class="col-auto text-end">
+                <button class="btn btn-booking btn-gradient rounded-pill px-4 py-2 shadow-lg fw-bold" 
+                        [routerLink]="['/confirm-reservation']" 
+                        [queryParams]="{eventId: event.id}">
+                  <i class="fas fa-ticket-alt me-2"></i>Réserver ma place
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredEvents.length === 0" class="text-center py-5 animate__animated animate__fadeIn empty-state shadow rounded-4">
+      <div class="mb-4">
+        <div class="icon-shape bg-light-purple shadow-sm">
+          <i class="fas fa-search-location fa-3x text-primary"></i>
+        </div>
+      </div>
+      <h4 class="text-dark fw-bold">Aucun événement trouvé</h4>
+      <p class="text-muted">Il n'y a pas encore d'événements planifiés pour la catégorie "{{ currentCategory }}".</p>
+      <button routerLink="/Event" class="btn btn-primary rounded-pill mt-3 shadow">Découvrir d'autres événements</button>
+    </div>
+  </div>
+</div>

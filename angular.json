@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "60f5ede6-a98b-4579-8407-5d72231d1bda"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -18,6 +19,7 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "css",
             "assets": [
               {
                 "glob": "**/*",
@@ -25,31 +27,70 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "public/assets/css/bootstrap.min.css",
+              "public/assets/css/owl.carousel.min.css",
+              "public/assets/css/slicknav.css",
+              "public/assets/css/flaticon.css",
+              "public/assets/css/gijgo.css",
+              "public/assets/css/animate.min.css",
+              "public/assets/css/magnific-popup.css",
+              "public/assets/css/fontawesome-all.min.css",
+              "public/assets/css/themify-icons.css",
+              "public/assets/css/slick.css",
+              "public/assets/css/nice-select.css",
+              "public/assets/css/style.css",
+              "public/assets/css/responsive.css"
+            ],
+            "scripts": [
+              "public/assets/js/vendor/jquery-1.12.4.min.js",
+              "public/assets/js/vendor/modernizr-3.5.0.min.js",
+              "public/assets/js/popper.min.js",
+              "public/assets/js/bootstrap.min.js",
+              "public/assets/js/jquery.slicknav.min.js",
+              "public/assets/js/owl.carousel.min.js",
+              "public/assets/js/slick.min.js",
+              "public/assets/js/wow.min.js",
+              "public/assets/js/animated.headline.js",
+              "public/assets/js/jquery.magnific-popup.js",
+              "public/assets/js/jquery.nice-select.min.js",
+              "public/assets/js/jquery.sticky.js",
+              "public/assets/js/waypoints.min.js",
+              "public/assets/js/jquery.counterup.min.js",
+              "public/assets/js/jquery.countdown.min.js",
+              "public/assets/js/gijgo.min.js",
+              "public/assets/js/jquery.form.js",
+              "public/assets/js/jquery.validate.min.js",
+              "public/assets/js/mail-script.js",
+              "public/assets/js/jquery.ajaxchimp.min.js",
+              "public/assets/js/plugins.js",
+              "public/assets/js/main.js"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
-            "security": {
-              "allowedHosts": []
-            },
             "ssr": {
               "entry": "src/server.ts"
-            }
+            },
+            "externalDependencies": [
+              "owl.video.play.png",
+              "../img/slider/slider-img-1.jpg",
+              "../img/background-img/bg-img-2.jpg",
+              "../img/background-img/bg-img-3.jpg",
+              "../img/banner/bradcam.png",
+              "../img/banner/bradcam2.png",
+              "../img/banner/bradcam3.png"
+            ]
           },
           "configurations": {
             "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
                 },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
+                "fonts": true
+              },
               "outputHashing": "all"
             },
             "development": {
@@ -71,9 +112,6 @@
             }
           },
           "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
         }
       }
     }
